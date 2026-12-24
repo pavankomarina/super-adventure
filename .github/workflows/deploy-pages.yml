@@ -1,0 +1,81 @@
+name: Deploy Encrypted Dashboard to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "assets/**"
+      - "data/market_data.json"
+      - "scripts/build_encrypted_site.py"
+      - "scripts/validate_data.py"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_run:
+    # Crucial: GITHUB_TOKEN pushes from "Update Market Data" do NOT trigger on:push workflows,
+    # so workflow_run guarantees GitHub Pages automatically republishes every weekday!
+    workflows: ["Update Market Data"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node 20 (for frontend smoke test)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python dependencies
+        run: pip install "cryptography>=42.0.0,<45.0.0" "requests>=2.31.0,<3.0.0" "pyyaml>=6.0,<7.0"
+
+      - name: Run full test suite & validate snapshot before publishing
+        run: |
+          python3 -m unittest scripts/test_pipeline.py -v
+          python3 scripts/validate_data.py
+          node scripts/test_frontend.js
+
+      - name: Build AES-256-GCM password-protected static site
+        env:
+          DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+        run: python3 scripts/build_encrypted_site.py
+
+      - name: Verify no plaintext data leaked into _site
+        run: |
+          ls -la _site
+          if find _site -name "*market_data*" -o -name "*watchlist*" | grep -q .; then
+            echo "ERROR: Plaintext data detected inside _site/!"
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

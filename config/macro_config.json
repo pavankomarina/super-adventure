@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0.0",
+  "portfolio_goal": {
+    "starting_capital": 100000,
+    "target_capital": 10000000,
+    "default_cagr_pct": 18.0,
+    "default_monthly_contribution": 1500
+  },
+  "indices": [
+    {
+      "id": "sp500",
+      "symbol": "^GSPC",
+      "name": "S&P 500",
+      "short_name": "SPX",
+      "region": "US",
+      "currency": "USD",
+      "role": "Core US Large-Cap Benchmark",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "nasdaq100",
+      "symbol": "^NDX",
+      "name": "Nasdaq 100",
+      "short_name": "NDX",
+      "region": "US",
+      "currency": "USD",
+      "role": "US Growth & Tech Leader",
+      "color": "#a855f7"
+    },
+    {
+      "id": "tsx",
+      "symbol": "^GSPTSE",
+      "name": "S&P/TSX Composite",
+      "short_name": "TSX",
+      "region": "CA",
+      "currency": "CAD",
+      "role": "Canadian Equity Benchmark (Energy/Financials)",
+      "color": "#f43f5e"
+    },
+    {
+      "id": "russell2000",
+      "symbol": "^RUT",
+      "name": "Russell 2000",
+      "short_name": "RUT",
+      "region": "US",
+      "currency": "USD",
+      "role": "Small-Cap Risk Appetite & Domestic Credit Gauge",
+      "color": "#f59e0b"
+    }
+  ],
+  "macro_assets": [
+    {
+      "id": "wti_oil",
+      "symbol": "CL=F",
+      "name": "WTI Crude Oil",
+      "category": "commodity",
+      "unit": "$/bbl",
+      "color": "#f97316",
+      "analyst_note": "Inflation & consumer tax barometer; sweet spot ~$65-$85."
+    },
+    {
+      "id": "brent_oil",
+      "symbol": "BZ=F",
+      "name": "Brent Crude Oil",
+      "category": "commodity",
+      "unit": "$/bbl",
+      "color": "#fb923c",
+      "analyst_note": "Global seaborne oil benchmark; spread vs WTI tracks geopolitical risk."
+    },
+    {
+      "id": "gold",
+      "symbol": "GC=F",
+      "name": "Gold Futures",
+      "category": "commodity",
+      "unit": "$/oz",
+      "color": "#eab308",
+      "analyst_note": "Monetary debasement & real-yield hedge; tracks sovereign risk."
+    },
+    {
+      "id": "copper",
+      "symbol": "HG=F",
+      "name": "Copper Futures",
+      "category": "commodity",
+      "unit": "$/lb",
+      "color": "#b45309",
+      "analyst_note": "Dr. Copper: industrial growth & global PMI proxy."
+    },
+    {
+      "id": "dxy",
+      "symbol": "DX-Y.NYB",
+      "name": "US Dollar Index (DXY)",
+      "category": "fx",
+      "unit": "idx",
+      "color": "#22c55e",
+      "analyst_note": "Strong surging DXY tightens global liquidity & pressures multinationals."
+    },
+    {
+      "id": "usdcad",
+      "symbol": "CAD=X",
+      "name": "USD / CAD",
+      "category": "fx",
+      "unit": "CAD",
+      "color": "#14b8a6",
+      "analyst_note": "Essential for TSX vs US unhedged returns and purchasing power."
+    },
+    {
+      "id": "vix",
+      "symbol": "^VIX",
+      "name": "CBOE Volatility Index (VIX)",
+      "category": "volatility",
+      "unit": "pts",
+      "color": "#ef4444",
+      "analyst_note": "<15 calm/complacent; 15-25 normal; >30 panic/opportunity if credit holds."
+    },
+    {
+      "id": "vix3m",
+      "symbol": "^VIX3M",
+      "name": "CBOE 3-Month VIX",
+      "category": "volatility",
+      "unit": "pts",
+      "color": "#f87171",
+      "analyst_note": "Compare VIX/VIX3M > 1.0 (backwardation) for acute stress."
+    },
+    {
+      "id": "rsp",
+      "symbol": "RSP",
+      "name": "S&P 500 Equal Weight ETF",
+      "category": "breadth",
+      "unit": "$",
+      "color": "#06b6d4",
+      "analyst_note": "RSP/SPY ratio measures market breadth beyond mega-cap leaders."
+    },
+    {
+      "id": "spy",
+      "symbol": "SPY",
+      "name": "SPDR S&P 500 ETF",
+      "category": "breadth",
+      "unit": "$",
+      "color": "#3b82f6",
+      "analyst_note": "Liquid benchmark for breadth & regime moving averages."
+    },
+    {
+      "id": "hyg",
+      "symbol": "HYG",
+      "name": "High Yield Corp Bond ETF",
+      "category": "credit_proxy",
+      "unit": "$",
+      "color": "#ec4899",
+      "analyst_note": "HYG/IEF ratio serves as real-time credit risk appetite confirmation."
+    },
+    {
+      "id": "ief",
+      "symbol": "IEF",
+      "name": "7-10Y Treasury ETF",
+      "category": "credit_proxy",
+      "unit": "$",
+      "color": "#6366f1",
+      "analyst_note": "Safe-haven duration anchor for credit stress ratio (HYG/IEF)."
+    }
+  ],
+  "yahoo_yield_fallbacks": {
+    "us10y": "^TNX",
+    "us30y": "^TYX",
+    "us3m": "^IRX",
+    "us5y": "^FVX"
+  },
+  "fred_series": [
+    {
+      "id": "hy_oas",
+      "series_id": "BAMLH0A0HYM2",
+      "name": "US High Yield OAS",
+      "group": "credit_spread",
+      "unit": "%",
+      "analyst_note": "The #1 equity bear-market early warning. <3.5% benign; 4.5-6% stress; >6% crisis."
+    },
+    {
+      "id": "ig_oas",
+      "series_id": "BAMLC0A0CM",
+      "name": "US Investment Grade OAS",
+      "group": "credit_spread",
+      "unit": "%",
+      "analyst_note": "Blue-chip corporate borrowing stress. <1.0% tight; >1.6% defensive warning."
+    },
+    {
+      "id": "dgs3m",
+      "series_id": "DGS3MO",
+      "name": "US 3-Month Treasury",
+      "group": "yield",
+      "unit": "%",
+      "analyst_note": "Policy rate anchor & T-bill cash yield hurdle."
+    },
+    {
+      "id": "dgs2y",
+      "series_id": "DGS2",
+      "name": "US 2-Year Treasury",
+      "group": "yield",
+      "unit": "%",
+      "analyst_note": "Market's expectation for Fed policy over next 24 months."
+    },
+    {
+      "id": "dgs5y",
+      "series_id": "DGS5",
+      "name": "US 5-Year Treasury",
+      "group": "yield",
+      "unit": "%",
+      "analyst_note": "Belly of the curve; key for corporate refinancing."
+    },
+    {
+      "id": "dgs10y",
+      "series_id": "DGS10",
+      "name": "US 10-Year Treasury",
+      "group": "yield",
+      "unit": "%",
+      "analyst_note": "Global discount rate for equity multiples & mortgages."
+    },
+    {
+      "id": "dgs30y",
+      "series_id": "DGS30",
+      "name": "US 30-Year Treasury",
+      "group": "yield",
+      "unit": "%",
+      "analyst_note": "Long-run inflation & fiscal term-premium signal."
+    },
+    {
+      "id": "t10y2y",
+      "series_id": "T10Y2Y",
+      "name": "10Y - 2Y Yield Curve",
+      "group": "curve",
+      "unit": "%",
+      "analyst_note": "Deep inversion warns of slowdown; rapid re-steepening often precedes recessions."
+    },
+    {
+      "id": "t10y3m",
+      "series_id": "T10Y3M",
+      "name": "10Y - 3M Yield Curve",
+      "group": "curve",
+      "unit": "%",
+      "analyst_note": "NY Fed's preferred recession probability spread."
+    },
+    {
+      "id": "real10y",
+      "series_id": "DFII10",
+      "name": "10Y Real Yield (TIPS)",
+      "group": "yield",
+      "unit": "%",
+      "analyst_note": "True cost of capital after inflation; surging real yields compress Nasdaq P/E multiples."
+    },
+    {
+      "id": "fed_assets",
+      "series_id": "WALCL",
+      "name": "Fed Balance Sheet",
+      "group": "liquidity",
+      "unit": "$B",
+      "scale": 0.001,
+      "analyst_note": "Macro liquidity tide. Expanding = tailwind; QT = headwind."
+    }
+  ],
+  "regime_thresholds": {
+    "vix_calm": 15,
+    "vix_elevated": 22,
+    "vix_stress": 30,
+    "hy_oas_benign": 3.5,
+    "hy_oas_caution": 4.5,
+    "hy_oas_crisis": 6.0,
+    "ig_oas_caution": 1.35,
+    "ig_oas_crisis": 1.85,
+    "real_yield_tight": 2.0
+  }
+}

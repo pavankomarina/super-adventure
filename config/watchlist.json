@@ -1,0 +1,23 @@
+{
+  "description": "Curated watchlist updated daily via GitHub Actions. Add US tickers (e.g. AMD) or TSX tickers with .TO suffix (e.g. BN.TO).",
+  "tickers": [
+    { "symbol": "AAPL", "category": "US Compounder", "thesis": "Ecosystem moat & buyback machine" },
+    { "symbol": "MSFT", "category": "US Compounder", "thesis": "Enterprise cloud + AI workflow standard" },
+    { "symbol": "NVDA", "category": "Growth / AI", "thesis": "Compute infrastructure leader (watch cycle & valuation)" },
+    { "symbol": "AMZN", "category": "US Compounder", "thesis": "AWS + retail margin expansion & FCF inflection" },
+    { "symbol": "GOOGL", "category": "US Compounder", "thesis": "Search cash cow + cloud + AI valuation anchor" },
+    { "symbol": "META", "category": "Growth / AI", "thesis": "Ad efficiency engine & high ROIC" },
+    { "symbol": "BRK-B", "category": "Defensive Compounder", "thesis": "Fortress balance sheet & opportunistic capital allocator" },
+    { "symbol": "COST", "category": "Quality Compounder", "thesis": "Membership flywheel & pricing discipline" },
+    { "symbol": "V", "category": "Quality Compounder", "thesis": "Global payment toll-booth with 65%+ margins" },
+    { "symbol": "LLY", "category": "Healthcare Growth", "thesis": "GLP-1 secular growth leader" },
+    { "symbol": "SHOP.TO", "category": "TSX Growth", "thesis": "Canadian e-commerce operating system" },
+    { "symbol": "CSU.TO", "category": "TSX Compounder", "thesis": "World-class serial VMS acquirer" },
+    { "symbol": "RY.TO", "category": "TSX Financials", "thesis": "Premier Canadian bank & dividend compounder" },
+    { "symbol": "CNQ.TO", "category": "TSX Energy", "thesis": "Long-life oil sands cash generator & inflation hedge" },
+    { "symbol": "ENB.TO", "category": "TSX Infrastructure", "thesis": "Regulated midstream income & yield anchor" },
+    { "symbol": "QQQ", "category": "ETF Core", "thesis": "Nasdaq 100 liquid proxy" },
+    { "symbol": "VOO", "category": "ETF Core", "thesis": "Low-cost S&P 500 compounding engine" },
+    { "symbol": "XIU.TO", "category": "ETF Core", "thesis": "TSX 60 Canadian blue-chip core" }
+  ]
+}

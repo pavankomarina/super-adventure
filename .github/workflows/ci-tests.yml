@@ -1,0 +1,58 @@
+name: CI Tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install test dependencies
+        run: pip install "cryptography>=42.0.0,<45.0.0" "requests>=2.31.0,<3.0.0" "pyyaml>=6.0,<7.0"
+
+      - name: Compile-check all Python scripts
+        run: python3 -m py_compile scripts/update_data.py scripts/validate_data.py scripts/seed_demo_data.py scripts/build_encrypted_site.py scripts/test_pipeline.py
+
+      - name: Validate GitHub Actions YAML syntax
+        run: |
+          python3 -c '
+          import glob, yaml
+          files = sorted(glob.glob(".github/workflows/*.yml"))
+          assert files, "No workflow files found"
+          for f in files:
+              with open(f, "r", encoding="utf-8") as fh:
+                  doc = yaml.safe_load(fh)
+              assert isinstance(doc, dict) and "jobs" in doc, f"Invalid workflow: {f}"
+              print(f"[OK] Valid YAML: {f}")
+          '
+
+      - name: Run Python unit & integration tests (incl. AES-256-GCM round-trip)
+        run: python3 -m unittest scripts/test_pipeline.py -v
+
+      - name: Validate data snapshot schema & bounds
+        run: python3 scripts/validate_data.py
+
+      - name: Run frontend JS runtime smoke test
+        run: node scripts/test_frontend.js

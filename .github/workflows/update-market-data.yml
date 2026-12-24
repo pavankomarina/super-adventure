@@ -1,0 +1,70 @@
+name: Update Market Data
+
+on:
+  schedule:
+    # Mon-Fri at 22:30 UTC (5:30 PM EST / 6:30 PM EDT — after US & TSX market close)
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      add_ticker:
+        description: "Optional ticker to permanently add to watchlist (e.g. AMD or BN.TO)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-market-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Run pipeline unit tests
+        run: python3 -m unittest scripts/test_pipeline.py -v
+
+      - name: Fetch latest market, macro, credit & watchlist data
+        env:
+          ADD_TICKER: ${{ github.event.inputs.add_ticker }}
+        run: |
+          if [ -n "$ADD_TICKER" ]; then
+            python3 scripts/update_data.py --add-ticker "$ADD_TICKER"
+          else
+            python3 scripts/update_data.py
+          fi
+
+      - name: Validate generated snapshot (must be live)
+        run: python3 scripts/validate_data.py --require-live
+
+      - name: Commit updated data snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market_data.json data/market_data.js data/history/daily_log.jsonl config/watchlist.json
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+          else
+            DATE_UTC=$(date -u +"%Y-%m-%d %H:%M UTC")
+            git commit -m "chore(data): daily market snapshot (${DATE_UTC})"
+            git push origin main
+          fi
