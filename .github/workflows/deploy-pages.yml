@@ -7,6 +7,7 @@ on:
       - "index.html"
       - "assets/**"
       - "data/market_data.json"
+      - "config/ai_thesis.json"
       - "scripts/build_encrypted_site.py"
       - "scripts/validate_data.py"
       - ".github/workflows/deploy-pages.yml"
@@ -35,19 +36,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
-      - name: Set up Node 20 (for frontend smoke test)
-        uses: actions/setup-node@v4
+      - name: Set up Node 24 (for frontend smoke test)
+        uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Install Python dependencies
         run: pip install "cryptography>=42.0.0,<45.0.0" "requests>=2.31.0,<3.0.0" "pyyaml>=6.0,<7.0"
@@ -72,10 +73,10 @@ jobs:
           fi
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -13105,5 +13105,126 @@
     "FRED T10Y3M unavailable.",
     "FRED DFII10 unavailable.",
     "FRED WALCL unavailable."
-  ]
+  ],
+  "ai_thesis": {
+    "title": "AI Secular Compounding Thesis (2025\u20132035)",
+    "subtitle": "Focus on durable bottlenecks, real free cash flow, and reasonable forward multiples \u2014 not hype-only wrappers.",
+    "value_chain": [
+      {
+        "id": "compute",
+        "layer": "1. Compute & Semiconductors",
+        "color": "#a855f7",
+        "role": "Pick-and-shovel silicon & lithography monopolies capturing upfront AI CapEx.",
+        "key_metric": "Data center revenue growth, gross margin durability, & customer concentration.",
+        "tickers": [
+          {
+            "symbol": "NVDA",
+            "conviction": "Core",
+            "note": "Full-stack CUDA moat + rack-scale AI compute leader."
+          },
+          {
+            "symbol": "AVGO",
+            "conviction": "Core",
+            "note": "Custom AI ASICs (XPUs) + high-speed networking + VMware cash flow."
+          },
+          {
+            "symbol": "TSM",
+            "conviction": "Core",
+            "note": "Irreplaceable leading-edge foundry (N3/N2/CoWoS); watch geopolitics."
+          },
+          {
+            "symbol": "ASML",
+            "conviction": "Watch",
+            "note": "Sole EUV/High-NA lithography supplier; cyclical order timing matters."
+          }
+        ]
+      },
+      {
+        "id": "hyperscalers",
+        "layer": "2. Hyperscalers & Cloud Distribution",
+        "color": "#38bdf8",
+        "role": "Cash-rich balance sheets monetizing AI across enterprise cloud, ads & search.",
+        "key_metric": "CapEx-to-FCF conversion, cloud re-acceleration, & operating margin.",
+        "tickers": [
+          {
+            "symbol": "MSFT",
+            "conviction": "Core",
+            "note": "Azure + Copilot enterprise seat distribution machine."
+          },
+          {
+            "symbol": "AMZN",
+            "conviction": "Core",
+            "note": "AWS custom silicon (Trainium) + retail logistics automation."
+          },
+          {
+            "symbol": "GOOGL",
+            "conviction": "Core",
+            "note": "TPU vertical integration + Search/YouTube cash engine at fair multiple."
+          },
+          {
+            "symbol": "META",
+            "conviction": "Core",
+            "note": "Open-weights AI + industry-leading ad targeting ROIC."
+          }
+        ]
+      },
+      {
+        "id": "power_infra",
+        "layer": "3. Power, Grid & Thermal Infrastructure",
+        "color": "#f59e0b",
+        "role": "Physical bottleneck: electricity, nuclear baseload, & liquid cooling for GW-scale clusters.",
+        "key_metric": "Contracted PPA pricing, backlog visibility, & balance sheet leverage.",
+        "tickers": [
+          {
+            "symbol": "CEG",
+            "conviction": "Tactical",
+            "note": "Largest US zero-carbon nuclear fleet powering hyperscale PPAs."
+          },
+          {
+            "symbol": "VST",
+            "conviction": "Tactical",
+            "note": "High-FCF independent power producer exposed to surging grid demand."
+          },
+          {
+            "symbol": "VRT",
+            "conviction": "Tactical",
+            "note": "Critical power & liquid-cooling systems inside AI data centers."
+          }
+        ]
+      },
+      {
+        "id": "software",
+        "layer": "4. AI Software & Workflow Platforms",
+        "color": "#10b981",
+        "role": "High-margin recurring software embedding AI agents into mission-critical operations.",
+        "key_metric": "Net dollar retention, Rule of 40, & FCF per share vs dilution.",
+        "tickers": [
+          {
+            "symbol": "PLTR",
+            "conviction": "Valuation Watch",
+            "note": "Enterprise & defense AI ontology leader \u2014 demand high execution at rich P/E."
+          },
+          {
+            "symbol": "SHOP.TO",
+            "conviction": "Core",
+            "note": "Merchant commerce OS embedding AI productivity & checkout flywheel."
+          }
+        ]
+      }
+    ],
+    "bull_pillars": [
+      "Hyperscaler CapEx converts into measurable cloud & enterprise revenue acceleration.",
+      "Inference demand scales exponentially even after frontier training plateaus.",
+      "Corporate labor productivity gains protect S&P 500 & Nasdaq net margins.",
+      "Sovereign AI & robotics expand addressable demand beyond US Big Tech.",
+      "10Y real yields stay contained (<2.0\u20132.2%), supporting quality growth multiples."
+    ],
+    "risk_checklist": [
+      "CapEx Digestion: Hyperscalers cut AI spend if enterprise ROI lags 12\u201318 months.",
+      "Valuation Compression: Forward P/E resets if 10Y real yields surge above 2.5%.",
+      "Power & Grid Delays: Permitting or transformer shortages delay cluster monetization.",
+      "Commoditization: Open-weights models compress pricing power faster than volume grows.",
+      "Geopolitical Shock: Taiwan strait disruption impacting TSM / NVDA / global silicon."
+    ]
+  }
 }

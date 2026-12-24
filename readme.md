@@ -71,7 +71,15 @@ Your deployed HTML page is encrypted with **AES-256-GCM + PBKDF2-SHA256 (310,000
 ### 3. Trigger your first live sync
 1. Open the **Actions** tab → **Update Market Data** → **Run workflow**.
 2. Once finished, it validates the data, replaces the preview seed with real live quotes, commits `data/`, and triggers **Deploy Dashboard to GitHub Pages**.
-3. From then on, it automatically updates **Monday–Friday at 22:30 UTC** (after both US and TSX closes).
+3. From then on, it automatically updates **every morning at 10:30 UTC (6:30 AM EDT / 5:30 AM EST)** so everything is ready well before **8:00 AM ET** year-round (accounting for DST & GitHub Actions cron jitter).
+
+### Dashboard Pages (6 Hash-Routed Tabs — Single Password Unlock!)
+- **`#overview`**: 1-minute morning brief — Macro Regime Score, Fear & Greed, S&P 500 / Nasdaq 100 / TSX strip & key macro pulse.
+- **`#equities`**: Full S&P 500, Nasdaq 100, TSX & Russell 2000 cards (with historic ATH/ATL side panels) + sortable/filterable stock screener.
+- **`#bonds-oil-credit`**: US Treasury Yield Curve (3M–30Y), `10Y–2Y`, `10Y–3M`, 10Y Real Yield, HY/IG Credit Spreads, Fed Balance Sheet, WTI/Brent Oil, Gold & Copper.
+- **`#macro`**: Regime vs Fear & Greed daily history, sentiment drivers, DXY, USD/CAD, VIX / VIX3M & institutional ratios (`RSP/SPY`, Copper/Gold, etc.).
+- **`#ai-thesis`**: 4-layer AI value chain (Compute, Hyperscalers, Power/Grid, Software) configured in `config/ai_thesis.json`, plus interactive bull/risk checklists.
+- **`#lab`**: Interactive \$100K → \$10M compounding lab, drawdown recovery math & Signal vs Noise playbook.
 
 ### Adding a New Stock Ticker Permanently
 Option A (easiest, from your phone or browser):

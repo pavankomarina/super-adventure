@@ -97,17 +97,26 @@
   const runAppFn = new Function("window", "document", "localStorage", "navigator", "console", appSrc);
   runAppFn(sandboxWindow, sandboxDocument, sandboxLocalStorage, sandboxNavigator, { error: log, log: log });
 
-  // 3. Assert all major dashboard sections rendered real markup with zero NaN/undefined leaks
+  // 3. Assert all major dashboard sections across all 6 pages rendered real markup with zero NaN/undefined leaks
   const mustHaveContent = [
     "regime-ring-container",
     "regime-signals-grid",
     "fg-gauge-container",
+    "overview-indices-strip",
+    "overview-macro-strip",
     "indices-grid",
     "yield-curve-chart",
     "yield-cards-row",
     "credit-cards-container",
-    "macro-assets-grid",
+    "commodities-grid",
+    "energy-ratios-grid",
+    "history-chart",
+    "fx-vol-grid",
     "ratios-grid",
+    "ai-kpi-strip",
+    "ai-layers-container",
+    "ai-bull-list",
+    "ai-risk-list",
     "stock-table-body",
     "comp-chart",
     "out-years",
@@ -123,6 +132,14 @@
     }
     if (html.indexOf("undefined") !== -1) {
       fail("Section '#" + id + "' contains 'undefined'!");
+    }
+  });
+
+  // Verify AI Thesis value chain layers rendered
+  const aiHtml = getEl("ai-layers-container").innerHTML;
+  ["Compute &amp; Semiconductors", "Hyperscalers &amp; Cloud Distribution", "NVDA", "MSFT", "CEG", "PLTR"].forEach(function (label) {
+    if (aiHtml.indexOf(label) === -1) {
+      fail("Missing AI Thesis item in ai-layers-container: " + label);
     }
   });
 

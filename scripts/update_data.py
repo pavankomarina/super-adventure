@@ -42,6 +42,7 @@ DATA_DIR = ROOT / "data"
 HISTORY_DIR = DATA_DIR / "history"
 MACRO_CONFIG_PATH = CONFIG_DIR / "macro_config.json"
 WATCHLIST_PATH = CONFIG_DIR / "watchlist.json"
+AI_THESIS_PATH = CONFIG_DIR / "ai_thesis.json"
 OUTPUT_JSON_PATH = DATA_DIR / "market_data.json"
 OUTPUT_JS_PATH = DATA_DIR / "market_data.js"
 DAILY_LOG_PATH = HISTORY_DIR / "daily_log.jsonl"
@@ -344,15 +345,22 @@ def compute_price_metrics(series: List[Tuple[str, float, float, float]]) -> Dict
 
 def fetch_fred_series(series_id: str, scale: float = 1.0, lookback_days: int = 800) -> Optional[Dict[str, Any]]:
     """Fetch public FRED series via CSV endpoint (no API key required)."""
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv"
     start_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
-    params = {"cosd": start_date}
+    params = {"id": series_id, "cosd": start_date}
+    fred_headers = {
+        "User-Agent": "super-adventure-market-dashboard/1.0",
+        "Accept": "text/csv,text/plain,*/*",
+    }
     for attempt in range(3):
         try:
-            resp = SESSION.get(url, params=params, timeout=20)
+            resp = SESSION.get(url, params=params, headers=fred_headers, timeout=35)
             resp.raise_for_status()
+            body = resp.text.lstrip("\ufeff")
+            if body.lstrip().startswith("<!") or "<html" in body[:200].lower():
+                raise ValueError(f"Unexpected HTML response from FRED ({resp.status_code}): {body[:120]!r}")
             rows: List[Tuple[str, float]] = []
-            reader = csv.reader(io.StringIO(resp.text))
+            reader = csv.reader(io.StringIO(body))
             header = next(reader, None)
             if not header:
                 return None
@@ -594,6 +602,7 @@ def compute_macro_regime(
 
     # 1. Credit Spreads (highest weight — smart money warning)
     hy_oas = (fred_map.get("hy_oas") or {}).get("value")
+    hyg_ief_3m = (ratios.get("credit_hyg_ief") or {}).get("change_3m_pct")
     if hy_oas is not None:
         if hy_oas < thresholds.get("hy_oas_benign", 3.5):
             sc, st, tk = 85, "bullish", "Credit markets calm — no systemic distress."
@@ -604,6 +613,16 @@ def compute_macro_regime(
         else:
             sc, st, tk = 10, "danger", "Crisis spreads — high recession risk / eventual generational buy."
         add_signal("Credit Spreads (HY OAS)", 25, sc, st, f"{hy_oas:.2f}%", tk)
+    elif hyg_ief_3m is not None:
+        if hyg_ief_3m >= 0.5:
+            sc, st, tk = 80, "bullish", "HYG/IEF rising — credit risk appetite healthy (Yahoo proxy)."
+        elif hyg_ief_3m >= -2.0:
+            sc, st, tk = 58, "neutral", "HYG/IEF stable — no acute credit stress (Yahoo proxy)."
+        elif hyg_ief_3m >= -5.0:
+            sc, st, tk = 32, "warning", "HYG/IEF weakening — watch high-yield credit (Yahoo proxy)."
+        else:
+            sc, st, tk = 14, "danger", "HYG/IEF dropping sharply — credit stress warning."
+        add_signal("Credit Proxy (HYG/IEF 3M)", 25, sc, st, f"{hyg_ief_3m:+.2f}%", tk)
 
     # 2. Equity Primary Trend (S&P 500 vs 200D MA)
     spx = indices_map.get("sp500") or {}
@@ -791,6 +810,7 @@ def append_daily_log(snapshot: Dict[str, Any]) -> None:
 def build_snapshot() -> Dict[str, Any]:
     config = load_json(MACRO_CONFIG_PATH)
     watchlist = load_json(WATCHLIST_PATH, {"tickers": []})
+    ai_thesis = load_json(AI_THESIS_PATH, {})
     previous = load_json(OUTPUT_JSON_PATH, {}) or {}
     if previous.get("is_demo_seed"):
         previous = {}
@@ -1040,6 +1060,7 @@ def build_snapshot() -> Dict[str, Any]:
         "ratios": ratios,
         "fred": fred_out,
         "watchlist": watchlist_out,
+        "ai_thesis": ai_thesis,
         "history": history_rows[-180:],
         "warnings": warnings,
     }

@@ -17,10 +17,10 @@
   <div class="bg-orb orb-2"></div>
   <div class="bg-orb orb-3"></div>
 
-  <!-- Top Header -->
+  <!-- Top Header + Hash-Routed Page Navigation -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
+      <a href="#overview" class="brand brand-link">
         <div class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
@@ -31,16 +31,15 @@
           <h1 class="brand-title">Super Adventure <span class="badge-goal">$100K → $10M</span></h1>
           <p class="brand-sub" id="last-updated">Loading market snapshot…</p>
         </div>
-      </div>
+      </a>
 
-      <nav class="nav-pills" aria-label="Dashboard sections">
-        <a href="#regime-section">Regime</a>
-        <a href="#indices-section">Indices</a>
-        <a href="#bonds-credit-section">Bonds &amp; Credit</a>
-        <a href="#commodities-fx-section">Macro &amp; FX</a>
-        <a href="#tracker-section">Stock Tracker</a>
-        <a href="#compounding-section">10M Lab</a>
-        <a href="#analyst-section">Playbook</a>
+      <nav class="nav-pills" id="page-nav" role="tablist" aria-label="Dashboard pages">
+        <a href="#overview" class="nav-tab active" data-tab="overview" role="tab">Overview</a>
+        <a href="#equities" class="nav-tab" data-tab="equities" role="tab">Equities</a>
+        <a href="#bonds-oil-credit" class="nav-tab" data-tab="bonds-oil-credit" role="tab">Bonds, Oil &amp; Credit</a>
+        <a href="#macro" class="nav-tab" data-tab="macro" role="tab">Macro &amp; FX</a>
+        <a href="#ai-thesis" class="nav-tab nav-tab-ai" data-tab="ai-thesis" role="tab">AI Thesis</a>
+        <a href="#lab" class="nav-tab" data-tab="lab" role="tab">$10M Lab</a>
       </nav>
 
       <div class="topbar-actions">
@@ -60,18 +59,18 @@
   </div>
 
   <main class="container main-content">
-    <!-- Hero: Macro Regime & Fear/Greed -->
-    <section id="regime-section" class="section">
+
+    <!-- ================= PAGE 1: OVERVIEW ================= -->
+    <section id="page-overview" class="page-view active" data-page="overview">
       <div class="section-head">
         <div>
-          <h2>Macro Regime Command Center</h2>
-          <p class="section-desc">Synthesizing credit, rates, volatility, trend, and breadth to survive drawdowns and compound 100×.</p>
+          <h2>Morning Brief — Market Overview</h2>
+          <p class="section-desc">Your 60-second check before making any decision: regime, sentiment, core indices, and key macro stress gauges.</p>
         </div>
-        <span class="source-pill" id="data-source-pill">Source: Automated Daily Pipeline</span>
+        <span class="source-pill" id="data-source-pill">Source: Daily Automated Pipeline</span>
       </div>
 
       <div class="hero-grid">
-        <!-- Composite Regime Score Card -->
         <div class="card hero-card regime-card">
           <div class="card-header">
             <span class="card-kicker">ANALYST REGIME SCORE</span>
@@ -90,7 +89,6 @@
           <div id="regime-signals-grid" class="signals-grid"></div>
         </div>
 
-        <!-- Fear & Greed Gauge Card -->
         <div class="card hero-card fg-card">
           <div class="card-header">
             <span class="card-kicker">FEAR &amp; GREED INDEX</span>
@@ -102,79 +100,67 @@
             <span id="fg-rating-pill" class="pill">—</span>
           </div>
           <div id="fg-comparisons" class="fg-comparisons"></div>
-          <div id="fg-extra" class="fg-extra"></div>
         </div>
       </div>
-    </section>
-
-    <!-- Core Equity Benchmarks -->
-    <section id="indices-section" class="section">
-      <div class="section-head">
-        <div>
-          <h2>Core Equity Benchmarks</h2>
-          <p class="section-desc">YTD momentum, historic All-Time High &amp; Low side-panel, 52-week range position, and 1-year trend curves.</p>
-        </div>
-      </div>
-      <div id="indices-grid" class="indices-grid"></div>
-    </section>
-
-    <!-- Bonds, Yield Curve & Credit Spreads -->
-    <section id="bonds-credit-section" class="section">
-      <div class="section-head">
-        <div>
-          <h2>Bonds, Yield Curve &amp; Credit Spreads</h2>
-          <p class="section-desc">Bond markets move before equities. Watch HY OAS for bear-market warnings and 10Y real yields for tech valuations.</p>
-        </div>
-      </div>
-
-      <div class="bonds-grid">
-        <div class="card chart-card">
-          <div class="card-header">
-            <div>
-              <span class="card-kicker">US TREASURY YIELD CURVE</span>
-              <h3 class="card-title">3M → 30Y Term Structure</h3>
-            </div>
-            <div class="curve-badges" id="curve-spread-badges"></div>
-          </div>
-          <div id="yield-curve-chart" class="svg-chart-box"></div>
-          <div id="yield-cards-row" class="mini-stat-row"></div>
-        </div>
-
-        <div class="credit-stack" id="credit-cards-container"></div>
-      </div>
-    </section>
-
-    <!-- Commodities, FX & Institutional Ratios -->
-    <section id="commodities-fx-section" class="section">
-      <div class="section-head">
-        <div>
-          <h2>Commodities, FX &amp; Volatility</h2>
-          <p class="section-desc">Oil for inflation pressure, Gold for monetary hedge, USD/CAD for TSX vs US returns, and VIX for stress.</p>
-        </div>
-      </div>
-      <div id="macro-assets-grid" class="macro-grid"></div>
 
       <div class="subsection-head">
-        <h3>Institutional Macro Ratios <span class="tag-added">ANALYST UPGRADE</span></h3>
-        <p class="section-desc">Ratios expose hidden divergences that raw headline prices miss.</p>
+        <h3>Core Index Snapshot</h3>
       </div>
-      <div id="ratios-grid" class="ratios-grid"></div>
+      <div id="overview-indices-strip" class="overview-indices-grid"></div>
+
+      <div class="subsection-head">
+        <h3>Key Macro Pulse</h3>
+      </div>
+      <div id="overview-macro-strip" class="overview-macro-grid"></div>
+
+      <div class="subsection-head">
+        <h3>Jump to Deep-Dive Pages</h3>
+      </div>
+      <div class="quick-links-grid">
+        <a href="#equities" class="card quick-link-card" style="--accent:#38bdf8">
+          <span class="card-kicker">PAGE 2</span>
+          <strong>Equities &amp; Screener →</strong>
+          <p>Historic ATH/ATL for S&amp;P 500, Nasdaq 100 &amp; TSX plus full stock tracker.</p>
+        </a>
+        <a href="#bonds-oil-credit" class="card quick-link-card" style="--accent:#f97316">
+          <span class="card-kicker">PAGE 3</span>
+          <strong>Bonds, Oil &amp; Credit →</strong>
+          <p>Yield curve, 10Y real yields, HY/IG credit spreads, oil, gold &amp; copper.</p>
+        </a>
+        <a href="#macro" class="card quick-link-card" style="--accent:#14b8a6">
+          <span class="card-kicker">PAGE 4</span>
+          <strong>Macro, FX &amp; Ratios →</strong>
+          <p>DXY, USD/CAD, VIX term structure, market breadth &amp; regime history.</p>
+        </a>
+        <a href="#ai-thesis" class="card quick-link-card" style="--accent:#a855f7">
+          <span class="card-kicker">PAGE 5</span>
+          <strong>AI Secular Thesis →</strong>
+          <p>4-layer AI value chain, forward multiples &amp; interactive risk checklist.</p>
+        </a>
+      </div>
     </section>
 
-    <!-- Stock Tracker & Watchlist -->
-    <section id="tracker-section" class="section">
+    <!-- ================= PAGE 2: EQUITIES ================= -->
+    <section id="page-equities" class="page-view" data-page="equities">
       <div class="section-head">
         <div>
-          <h2>Stock Tracker &amp; Compounder Screener</h2>
-          <p class="section-desc">Track 1W / 1M / 3M / 6M / 1Y gains, 52W High/Low, P/E, Forward P/E, 200D trend, and Alpha vs S&amp;P 500. Click any row for deep details.</p>
+          <h2>Equities &amp; Compounder Screener</h2>
+          <p class="section-desc">S&amp;P 500, Nasdaq 100, S&amp;P/TSX &amp; Russell 2000 with historic highs/lows, plus your full ticker tracker.</p>
         </div>
+      </div>
+
+      <div id="indices-grid" class="indices-grid"></div>
+
+      <div class="subsection-head">
+        <h3>Stock Tracker &amp; Watchlist Screener</h3>
+        <p class="section-desc">Track 1W / 1M / 3M / 6M / 1Y gains, 52W High/Low, P/E, Forward P/E, 200D trend, and Alpha vs S&amp;P 500. Click any row for full details.</p>
       </div>
 
       <div class="card tracker-card">
         <div class="tracker-controls">
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input id="ticker-search" type="text" placeholder="Filter watchlist (e.g. NVDA, SHOP.TO, Energy)…" />
+            <input id="ticker-search" type="text" placeholder="Filter watchlist (e.g. NVDA, SHOP.TO, AVGO, Energy)…" />
           </div>
 
           <div class="add-ticker-box">
@@ -219,12 +205,118 @@
       </div>
     </section>
 
-    <!-- $100K -> $10M Compounding Lab -->
-    <section id="compounding-section" class="section">
+    <!-- ================= PAGE 3: BONDS, OIL & CREDIT ================= -->
+    <section id="page-bonds-oil-credit" class="page-view" data-page="bonds-oil-credit">
       <div class="section-head">
         <div>
-          <h2>$100K → $10M Compounding Lab</h2>
-          <p class="section-desc">Interactive reality check: how CAGR, steady contributions, and avoiding large drawdowns shape your path to $10M.</p>
+          <h2>Bonds, Treasuries, Oil &amp; Credit Spreads</h2>
+          <p class="section-desc">Oil drives inflation → inflation drives Treasury yields → yields &amp; credit spreads drive equity multiples.</p>
+        </div>
+      </div>
+
+      <div class="bonds-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">US TREASURY YIELD CURVE</span>
+              <h3 class="card-title">3M → 30Y Term Structure</h3>
+            </div>
+            <div class="curve-badges" id="curve-spread-badges"></div>
+          </div>
+          <div id="yield-curve-chart" class="svg-chart-box"></div>
+          <div id="yield-cards-row" class="mini-stat-row"></div>
+        </div>
+
+        <div class="credit-stack" id="credit-cards-container"></div>
+      </div>
+
+      <div class="subsection-head">
+        <h3>Oil, Gold &amp; Industrial Metals</h3>
+        <p class="section-desc">Track inflation impulses, sovereign risk hedges, and global industrial demand.</p>
+      </div>
+      <div id="commodities-grid" class="macro-grid"></div>
+      <div id="energy-ratios-grid" class="ratios-grid" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- ================= PAGE 4: MACRO & FX ================= -->
+    <section id="page-macro" class="page-view" data-page="macro">
+      <div class="section-head">
+        <div>
+          <h2>Macro, FX, Volatility &amp; Regime History</h2>
+          <p class="section-desc">Liquidity tides (DXY &amp; USD/CAD), hedging stress (VIX / VIX3M), market breadth, and historical sentiment context.</p>
+        </div>
+      </div>
+
+      <div class="bonds-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">REGIME &amp; SENTIMENT LOG</span>
+              <h3 class="card-title">Daily Regime Score vs Fear &amp; Greed</h3>
+            </div>
+            <span class="pill pill-violet">Auto-logged Daily</span>
+          </div>
+          <div id="history-chart" class="svg-chart-box"></div>
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background:#38bdf8"></i>Macro Regime Score (0–100)</span>
+            <span><i class="legend-dot" style="background:#f59e0b"></i>Fear &amp; Greed (0–100)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">FEAR &amp; GREED BREAKDOWN</span>
+              <h3 class="card-title">Sentiment Drivers</h3>
+            </div>
+          </div>
+          <div id="fg-extra" class="fg-extra-page"></div>
+        </div>
+      </div>
+
+      <div class="subsection-head">
+        <h3>FX &amp; Volatility Gauges</h3>
+      </div>
+      <div id="fx-vol-grid" class="macro-grid"></div>
+
+      <div class="subsection-head">
+        <h3>Institutional Macro Ratios <span class="tag-added">ANALYST UPGRADE</span></h3>
+        <p class="section-desc">Ratios expose hidden divergences that raw headline prices miss.</p>
+      </div>
+      <div id="ratios-grid" class="ratios-grid"></div>
+    </section>
+
+    <!-- ================= PAGE 5: AI THESIS ================= -->
+    <section id="page-ai-thesis" class="page-view" data-page="ai-thesis">
+      <div class="section-head">
+        <div>
+          <h2 id="ai-thesis-title">AI Secular Compounding Thesis</h2>
+          <p class="section-desc" id="ai-thesis-subtitle">Focus on durable bottlenecks, real free cash flow, and reasonable forward multiples — not hype-only wrappers.</p>
+        </div>
+        <span class="tag-added">DEDICATED THESIS HUB</span>
+      </div>
+
+      <div id="ai-kpi-strip" class="ai-kpi-grid"></div>
+      <div id="ai-layers-container" class="ai-layers-stack"></div>
+
+      <div class="playbook-grid" style="margin-top:22px;">
+        <div class="card playbook-card playbook-add">
+          <h3 class="playbook-title">🟢 Bull Case Pillars (Check Quarterly)</h3>
+          <div id="ai-bull-list" class="check-list"></div>
+        </div>
+        <div class="card playbook-card playbook-cut">
+          <h3 class="playbook-title">🔴 Disconfirmation &amp; Risk Checklist</h3>
+          <div id="ai-risk-list" class="check-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 6: $10M LAB & PLAYBOOK ================= -->
+    <section id="page-lab" class="page-view" data-page="lab">
+      <div class="section-head">
+        <div>
+          <h2>$100K → $10M Compounding Lab &amp; Analyst Playbook</h2>
+          <p class="section-desc">Reality-check your compounding math, respect drawdown recovery physics, and focus strictly on high-signal metrics.</p>
         </div>
       </div>
 
@@ -286,18 +378,8 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Analyst Playbook: Added vs Removed -->
-    <section id="analyst-section" class="section">
-      <div class="section-head">
-        <div>
-          <h2>Veteran Analyst Playbook: Signal vs Noise</h2>
-          <p class="section-desc">Curated specifically for compounding a $100K portfolio toward $10M without blowing up or over-trading.</p>
-        </div>
-      </div>
-
-      <div class="playbook-grid">
+      <div class="playbook-grid" style="margin-top:22px;">
         <div class="card playbook-card playbook-add">
           <h3 class="playbook-title">✅ High-Signal Metrics We Added</h3>
           <ul class="playbook-list">
@@ -306,29 +388,30 @@
             <li><strong>High Yield + IG Credit OAS (FRED):</strong> Credit markets smell recessions months before stocks peak. Extreme Fear + calm credit = buy; widening credit = protect.</li>
             <li><strong>DXY &amp; USD/CAD:</strong> Essential for US/TSX dual-market portfolios and global liquidity tracking.</li>
             <li><strong>Copper/Gold, Breadth (RSP/SPY) &amp; VIX/VIX3M:</strong> Exposes narrow mega-cap rallies and acute institutional hedging backwardation.</li>
-            <li><strong>Stock Forward P/E, 200D Trend &amp; Alpha vs S&amp;P:</strong> Stops you from buying "cheap" value traps and highlights true institutional compounders.</li>
+            <li><strong>Dedicated AI Value Chain + Forward P/E:</strong> Separates secular bottlenecks with real FCF from hype-only story stocks.</li>
           </ul>
         </div>
 
         <div class="card playbook-card playbook-cut">
           <h3 class="playbook-title">✂️ Noise We Removed / Demoted</h3>
           <ul class="playbook-list">
-            <li><strong>Intraday Minute-by-Minute Tickers:</strong> Flashing red/green prices trigger emotional mistakes. Daily post-close updates enforce calm, high-conviction decisions.</li>
+            <li><strong>Intraday Minute-by-Minute Tickers:</strong> Flashing red/green prices trigger emotional mistakes. Morning pre-market snapshots enforce calm decisions.</li>
             <li><strong>Breaking News &amp; Social Hype Feeds:</strong> Narrative chatter lags price and rewards panic. Credit spreads and trend structure tell the truth first.</li>
-            <li><strong>Overlapping Technical Oscillators:</strong> Stacking RSI + MACD + Stochastics + Bollinger Bands creates analysis paralysis. Stick to 50/200-DMA, 52W range &amp; Relative Strength.</li>
-            <li><strong>CNN Fear &amp; Greed in Isolation:</strong> It's helpful sentiment context, never a standalone trigger. Always cross-check it against HY OAS and trend.</li>
+            <li><strong>Overlapping Technical Oscillators:</strong> Stacking RSI + MACD + Stochastics + Bollinger Bands creates paralysis. Stick to 50/200-DMA, 52W range &amp; Relative Strength.</li>
+            <li><strong>CNN Fear &amp; Greed in Isolation:</strong> Helpful sentiment context, never a standalone trigger. Always cross-check it against HY OAS and trend.</li>
             <li><strong>Trailing P/E Alone:</strong> Misleading for cyclical TSX energy/banks (lowest P/E often marks peak cycle!). Always compare Trailing vs Forward P/E.</li>
-            <li><strong>Micro-cap Lottery Tips:</strong> Aiming for $10M requires asymmetric *survivable* winners, not binary gambles that risk -80% drawdowns.</li>
+            <li><strong>Micro-cap Lottery Tips:</strong> Aiming for $10M requires asymmetric survivable winners, not binary gambles that risk -80% drawdowns.</li>
           </ul>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
       <p>
-        <strong>Super Adventure Dashboard</strong> · Automated daily via GitHub Actions (Yahoo Finance + FRED Public CSV + CNN Fear &amp; Greed).
+        <strong>Super Adventure Dashboard</strong> · Auto-refreshed daily every morning (ready before 8:00 AM ET) via GitHub Actions.
       </p>
       <p class="footer-disclaimer">
         Educational &amp; analytical decision-support tool — not licensed financial advice. Verify figures with your brokerage before placing trades.
@@ -336,7 +419,7 @@
     </div>
   </footer>
 
-  <!-- Stock Detail Drawer / Modal -->
+  <!-- Stock Detail Modal -->
   <div id="stock-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-panel card">

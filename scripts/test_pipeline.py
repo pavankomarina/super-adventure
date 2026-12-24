@@ -359,6 +359,27 @@ class TestConfigsHtmlAndValidator(unittest.TestCase):
         self.assertEqual(len(wl_syms), len(set(wl_syms)))
         self.assertGreaterEqual(len(wl_syms), 10)
 
+        ai = json.loads((ROOT / "config" / "ai_thesis.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(ai["value_chain"]), 3)
+        self.assertGreaterEqual(len(ai["bull_pillars"]), 3)
+        self.assertGreaterEqual(len(ai["risk_checklist"]), 3)
+        for layer in ai["value_chain"]:
+            for t in layer["tickers"]:
+                self.assertIn(
+                    t["symbol"].upper(),
+                    wl_syms,
+                    f"AI thesis ticker {t['symbol']} missing from config/watchlist.json",
+                )
+
+    def test_workflow_schedule_and_pages_trigger(self):
+        upd = (ROOT / ".github" / "workflows" / "update-market-data.yml").read_text(encoding="utf-8")
+        dep = (ROOT / ".github" / "workflows" / "deploy-pages.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "30 10 * * *"', upd)
+        self.assertIn("--require-live", upd)
+        self.assertIn("workflow_run:", dep)
+        self.assertIn("Update Market Data", dep)
+        self.assertIn("DASHBOARD_PASSWORD", dep)
+
     def test_index_html_ids_and_assets_match_app_js(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         js = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
@@ -411,7 +432,8 @@ class TestEncryptionBuilder(unittest.TestCase):
         body = bes.extract_body_inner_html(html)
         self.assertNotIn("data/market_data.js", body)
         self.assertNotIn("assets/app.js", body)
-        self.assertIn("regime-section", body)
+        for page_id in ("page-overview", "page-equities", "page-bonds-oil-credit", "page-macro", "page-ai-thesis", "page-lab"):
+            self.assertIn(page_id, body)
 
         dummy = {"v": 1, "alg": "AES-256-GCM", "kdf": "PBKDF2-SHA256", "iter": 310000, "salt": "AA==", "iv": "AA==", "ct": "AA=="}
         gate = bes.build_gate_html(dummy, "body{}")
